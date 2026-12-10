@@ -22,8 +22,8 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 ## 3 Route and Shopping tabs on Skillet · 0 / 7
 
 - [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [beta]
-- [ ] 3.2 Route lists SkillUp's steps for that profession with your rank in the header, matching SkillUp's own route [beta]
-- [ ] 3.3 Clicking a craft step on Route switches to Recipes with that recipe selected [beta]
+- [ ] 3.2 Route looks like SkillUp's own Route page: steps with recipe icons in skill-up colours on the left, the next one highlighted gold, reagents with have / need bars on the right, your rank in the title [beta]
+- [ ] 3.3 With Route open, the highlighted next step is selected in Skillet: pressing Skillet's Create makes it. Clicking another craft step selects that one instead, and the tab stays on Route [beta]
 - [ ] 3.4 Clicking a train or buy step on Route sets a waypoint (map or TomTom arrow) [release]
 - [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [beta]
 - [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [release]
