@@ -2,7 +2,7 @@
 
 A standing checklist: each unit of work adds its group under 2, so it always holds everything the next release needs tested. Every row starts with an outline id. `auto executed` rows Claude runs; untagged rows are yours, in game. A problem written on a row is a failed test and blocks the release unless you defer it.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 9 rows.**
+**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 16 rows.**
 
 ## 1 Automated · 0 / 1
 
@@ -18,3 +18,13 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 2.6 Click an unlearned recipe the same way: chat says it isn't in Skillet's list, and nothing else happens [release]
 - [ ] 2.7 If the window still flips to Blizzard's at any point, `/sksf flips` lists it with an addon file in "by:" (tell Claude, it reads the details from disk) [beta]
 - [ ] 2.8 `/sksf` opens the settings; the chat logging dropdown and "Also select recipes in Blizzard's window" keep their choice after `/reload` [release]
+
+## 3 Route and Shopping tabs on Skillet · 0 / 7
+
+- [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [beta]
+- [ ] 3.2 Route lists SkillUp's steps for that profession with your rank in the header, matching SkillUp's own route [beta]
+- [ ] 3.3 Clicking a craft step on Route switches to Recipes with that recipe selected [beta]
+- [ ] 3.4 Clicking a train or buy step on Route sets a waypoint (map or TomTom arrow) [release]
+- [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [beta]
+- [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [release]
+- [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [release]
