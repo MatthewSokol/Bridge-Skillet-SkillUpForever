@@ -35,6 +35,22 @@ function ns.Problem(msg)
     ns.problems[#ns.problems + 1] = msg
     ns.Print("|cffff5555" .. msg .. "|r")
 end
+-- SkillUp runs its files from its own PLAYER_LOGIN or later (ForeverCoreRun.lua), after this addon
+-- loads, so its API is waited for: once a second, for up to a minute. `fn` gets the API, or nil.
+function ns.WhenSkillUp(fn, tries)
+    local api = SkillUpForever and SkillUpForever.API
+    if api then return fn(api) end
+    tries = tries or 0
+    if tries >= 60 then return fn(nil) end
+    C_Timer.After(1, function() ns.WhenSkillUp(fn, tries + 1) end)
+end
+
+-- The profession the client has open (SkillUp's skill line ids), or nil.
+function ns.OpenSkillLine()
+    local info = C_TradeSkillUI.GetBaseProfessionInfo and C_TradeSkillUI.GetBaseProfessionInfo()
+    return info and info.professionID
+end
+
 function ns.SkilletOpen()
     local f = Skillet and Skillet.tradeSkillFrame
     return f ~= nil and f:IsShown()
