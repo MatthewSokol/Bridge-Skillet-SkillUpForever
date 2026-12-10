@@ -1,6 +1,7 @@
 -- Bottom tabs on Skillet's window: "Recipes" is Skillet itself; every other tab is a bridge page drawn
--- over Skillet's recipe list and detail area from SkillUp Forever's public API. Pages register with
--- ns.Tabs.Register({ id, title, create = fn(parent) -> frame, refresh = fn(frame, skillLineID) }).
+-- in SkillUp Forever's own style over Skillet's recipe list and detail area, from SkillUp's public API.
+-- Pages register with ns.Tabs.Register({ id, title, create = fn(host) -> frame,
+-- refresh = fn(frame, skillLineID) }).
 local _, ns = ...
 
 ns.Tabs = {}
@@ -43,68 +44,28 @@ local function Tab(id, title, previous)
     return b
 end
 
--- Built at Skillet's first show, once its list and detail frames are laid out.
+-- Built at Skillet's first show, once its list and detail frames are laid out. The host is bare: each
+-- page lays its own SkillUp-style panes over Skillet's recipe list and detail area (ns.Tabs.Left and
+-- Right), and Skillet's craft buttons and queue below stay in reach.
 local function Build()
-    host = CreateFrame("Frame", "BridgeSkilletSUFHost", SkilletFrame, "BackdropTemplate")
-    host:SetPoint("TOPLEFT", SkilletSkillListParent, "TOPLEFT")
-    host:SetPoint("BOTTOMRIGHT", SkilletReagentParent, "BOTTOMRIGHT")
+    host = CreateFrame("Frame", "BridgeSkilletSUFHost", SkilletFrame)
+    host:SetAllPoints(SkilletFrame)
     host:SetFrameLevel(SkilletFrame:GetFrameLevel() + 30)
-    host:EnableMouse(true) -- Skillet's list underneath doesn't take clicks through a page
-    if host.SetBackdrop then
-        host:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-            edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
-        host:SetBackdropColor(0.08, 0.08, 0.08, 0.97)
-    end
     host:Hide()
     local previous = Tab("recipes", "Recipes")
     for _, p in ipairs(pages) do previous = Tab(p.id, p.title, previous) end
     ns.Tabs.Select(current)
 end
 
--- A scrolling list of text rows for pages: list:Set(rows), each row { text, right, onClick, tooltip }.
-function ns.Tabs.List(parent, top)
-    local scroll = CreateFrame("ScrollFrame", nil, parent, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 8, top or -8)
-    scroll:SetPoint("BOTTOMRIGHT", -28, 8)
-    local content = CreateFrame("Frame", nil, scroll)
-    content:SetSize(1, 1)
-    scroll:SetScrollChild(content)
-    local rows, list = {}, { scroll = scroll }
-    function list:Set(data)
-        content:SetWidth(scroll:GetWidth())
-        for i, d in ipairs(data) do
-            local r = rows[i]
-            if not r then
-                r = CreateFrame("Button", nil, content)
-                r:SetHeight(18)
-                r:SetPoint("TOPLEFT", 0, -(i - 1) * 18)
-                r:SetPoint("RIGHT", content, "RIGHT")
-                r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-                r.left = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-                r.left:SetPoint("LEFT", 4, 0)
-                r.left:SetJustifyH("LEFT")
-                r.right = r:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-                r.right:SetPoint("RIGHT", -4, 0)
-                r.left:SetPoint("RIGHT", r.right, "LEFT", -8, 0)
-                r:SetScript("OnClick", function(self) if self.data.onClick then self.data.onClick() end end)
-                r:SetScript("OnEnter", function(self)
-                    if not self.data.tooltip then return end
-                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                    self.data.tooltip(GameTooltip)
-                    GameTooltip:Show()
-                end)
-                r:SetScript("OnLeave", function() GameTooltip:Hide() end)
-                rows[i] = r
-            end
-            r.data = d
-            r.left:SetText(d.text or "")
-            r.right:SetText(d.right or "")
-            r:Show()
-        end
-        for i = #data + 1, #rows do rows[i]:Hide() end
-        content:SetHeight(math.max(1, #data * 18))
-    end
-    return list
+-- Where a page's two panes go: over Skillet's recipe list, and over its recipe detail. The panes'
+-- titles sit in the 18 pixels kept free above them.
+function ns.Tabs.Left(pane)
+    pane:SetPoint("TOPLEFT", SkilletSkillListParent, "TOPLEFT", 0, -18)
+    pane:SetPoint("BOTTOMRIGHT", SkilletSkillListParent, "BOTTOMRIGHT")
+end
+function ns.Tabs.Right(pane)
+    pane:SetPoint("TOPLEFT", SkilletReagentParent, "TOPLEFT", 0, -18)
+    pane:SetPoint("BOTTOMRIGHT", SkilletReagentParent, "BOTTOMRIGHT")
 end
 
 ns.installers[#ns.installers + 1] = function()
@@ -117,6 +78,7 @@ ns.installers[#ns.installers + 1] = function()
     local ev = CreateFrame("Frame")
     ev:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED")
     ev:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
+    ev:RegisterEvent("BAG_UPDATE_DELAYED")
     ev:SetScript("OnEvent", Refresh)
     ns.WhenSkillUp(function(api)
         if api and api.Subscribe then api.Subscribe(Refresh) end

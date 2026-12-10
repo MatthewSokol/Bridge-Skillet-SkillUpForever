@@ -13,6 +13,7 @@ Core.lua
 Flips.lua
 Select.lua
 Route.lua
+List.lua
 Tabs.lua
 RoutePage.lua
 ShoppingPage.lua
