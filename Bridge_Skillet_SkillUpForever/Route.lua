@@ -11,16 +11,18 @@ local _, ns = ...
 local original, installed
 local lastRecipe, lastAt
 
-function ns.SelectInSkillet(recipeID)
+-- `quiet`: the Route tab's own pick of the next step, which only logs.
+function ns.SelectInSkillet(recipeID, quiet)
     local lookup = Skillet.data and Skillet.data.skillIndexLookup
     local index = lookup and lookup[recipeID]
     local name = C_Spell.GetSpellName(recipeID) or ("recipe " .. recipeID)
     if not index then
-        ns.Print(name .. " isn't in Skillet's list: not learned yet, or hidden by a filter.")
+        local why = name .. " isn't in Skillet's list: not learned yet, or hidden by a filter."
+        if quiet then ns.Log("verbose", why) else ns.Print(why) end
         return false
     end
-    Skillet:SetSelectedSkill(index)
-    ns.Log("basic", "Showing " .. name .. " in Skillet")
+    if Skillet.selectedSkill ~= index then Skillet:SetSelectedSkill(index) end
+    ns.Log(quiet and "verbose" or "basic", "Selected " .. name .. " in Skillet")
     return true
 end
 

@@ -1,39 +1,70 @@
--- The Route tab: SkillUp's skill-up route for the profession open in Skillet, from its public
--- SkillUpForever.API.Professions. A craft step selects that recipe on Skillet's Recipes tab; a train,
--- buy or quest step with a place sets SkillUp's waypoint (API.Navigate), as SkillUp's tracker does.
+-- The Route tab, laid out like SkillUp Forever's own Route page: the route on the left (over Skillet's
+-- recipe list), the reagents it needs with have / need on the right (over Skillet's recipe detail), from
+-- SkillUpForever.API.Professions. The next craft is selected in Skillet, so Skillet's own Create button
+-- below makes it, as SkillUp's Craft button would; clicking another craft step selects that one instead.
+-- A train, buy or quest step sets SkillUp's waypoint (API.Navigate).
 local _, ns = ...
 
-local KIND_COLOR = { craft = "ffffffff", train = "ffffd100", buy = "ff66ccff", gather = "ff99ff99" }
+local TRAIN_ICON = "Interface\\Icons\\INV_Misc_Book_11"
+local SOURCE_TEXT = { gather = "gather", vendor = "vendor", auction = "AH", unknown = "no price" }
+local autoSelected -- the recipe last selected for the next step, so a refresh never overrides your pick
 
-local function Message(page, text)
-    page.header:SetText(text)
-    page.list:Set({})
+local function Icon(step)
+    local icon = step.spellID and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(step.spellID)
+    return icon or (step.itemID and C_Item.GetItemIconByID(step.itemID)) or TRAIN_ICON
 end
 
-local function StepRow(api, skillLine, index, step)
-    local row = {
-        text = "|c" .. (KIND_COLOR[step.kind] or "ffcccccc") .. index .. ". " .. (step.text or "?") .. "|r",
-        right = step.detail,
-    }
+local function StepEntry(api, skillLine, index, step, colors, isCurrent)
     if step.kind == "craft" and step.spellID then
-        row.onClick = function()
-            if ns.SelectInSkillet(step.spellID) then ns.Tabs.Select("recipes") end
-        end
-        row.tooltip = function(tip)
-            tip:SetText(step.text or "")
-            tip:AddLine("Click: show this recipe in Skillet", 0.6, 0.8, 1)
-        end
-    elseif step.nav and api.Navigate then
-        row.onClick = function()
+        return {
+            icon = Icon(step), text = step.text, color = ns.Colors[colors[step.spellID] or ""] or NORMAL_FONT_COLOR,
+            detail = step.detail and ("Skill " .. step.detail), current = isCurrent,
+            click = function() ns.SelectInSkillet(step.spellID) end,
+            tooltip = function(tip)
+                if step.itemID then tip:SetItemByID(step.itemID) else tip:SetText(step.text or "") end
+                tip:AddLine("Click: select it for Skillet's Create button", 0.6, 0.8, 1)
+            end,
+        }
+    end
+    return {
+        kind = "line", icon = step.itemID and C_Item.GetItemIconByID(step.itemID) or TRAIN_ICON,
+        text = step.text, color = ns.Colors.gold,
+        click = step.nav and function()
             if not api.Navigate(skillLine, index) then ns.Print("SkillUp couldn't set a waypoint for that step.") end
-        end
-        row.tooltip = function(tip)
+        end or nil,
+        tooltip = function(tip)
             tip:SetText(step.text or "")
             if step.detail then tip:AddLine(step.detail, 1, 1, 1, true) end
-            tip:AddLine("Click: set a waypoint", 0.6, 0.8, 1)
-        end
+            if step.nav then tip:AddLine("Click: set a waypoint", 0.6, 0.8, 1) end
+        end,
+    }
+end
+
+local function ReagentEntry(item)
+    local name = C_Item.GetItemNameByID(item.itemID)
+    if not name then
+        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(item.itemID) end
+        name = "item " .. item.itemID
     end
-    return row
+    local enough = item.have ~= nil and item.have >= item.need
+    return {
+        icon = C_Item.GetItemIconByID(item.itemID) or 134400, text = name, color = HIGHLIGHT_FONT_COLOR,
+        detail = string.format("%s / %d  %s", item.have and tostring(item.have) or "?", item.need,
+            SOURCE_TEXT[item.source] or ""),
+        detailColor = enough and ns.Colors.green or HIGHLIGHT_FONT_COLOR,
+        bar = item.have and { have = item.have, need = item.need } or nil,
+        tooltip = function(tip) tip:SetItemByID(item.itemID) end,
+        click = function()
+            local _, link = C_Item.GetItemInfo(item.itemID)
+            if link and IsModifiedClick() then HandleModifiedItemClick(link) end
+        end,
+    }
+end
+
+local function Message(page, text)
+    page.route.Title:SetText("Route")
+    page.route.list:Set({ { kind = "message", text = text } })
+    page.reagents.list:Set({})
 end
 
 local function Refresh(page, skillLine)
@@ -41,33 +72,61 @@ local function Refresh(page, skillLine)
     if not (api and api.Professions) then return Message(page, "SkillUp Forever isn't loaded.") end
     if not skillLine then return Message(page, "Open a profession to see its route.") end
     local list, reason = api.Professions({ steps = 25, recipes = 25 })
-    if not list then
-        return Message(page, reason == "loading" and "SkillUp is still loading..." or "SkillUp has no route right now.")
-    end
+    if not list then return Message(page, reason == "loading" and "SkillUp is still loading..." or "SkillUp has no route right now.") end
     local entry
     for _, e in ipairs(list) do if e.skillLineID == skillLine then entry = e end end
     if not entry then return Message(page, "SkillUp has no route for this profession.") end
-    page.header:SetText(string.format("%s  %d / %d  -  %d steps", entry.name or "?", entry.rank or 0,
-        entry.maxRank or 0, #entry.steps))
-    if #entry.steps == 0 then
-        return Message(page, string.format("%s: nothing left to do for %s.", entry.name or "?", entry.title or "this rank"))
+    page.route.Title:SetText(string.format("Route  -  %s %d / %d", entry.name or "", entry.rank or 0, entry.maxRank or 0))
+    local colors = {}
+    for _, r in ipairs(entry.recipes or {}) do colors[r.spellID] = r.color end
+    local rows, currentCraft = {}, nil
+    for i, step in ipairs(entry.steps) do
+        local isCurrent = step.kind == "craft" and not currentCraft
+        if isCurrent then currentCraft = step.spellID end
+        rows[#rows + 1] = StepEntry(api, skillLine, i, step, colors, isCurrent)
     end
-    local rows = {}
-    for i, step in ipairs(entry.steps) do rows[i] = StepRow(api, skillLine, i, step) end
-    page.list:Set(rows)
+    if #rows == 0 then rows[1] = { kind = "message", text = "Nothing left to do for " .. (entry.title or "this rank") .. "." } end
+    page.route.list:Set(rows)
+    local reagents = {}
+    for _, item in ipairs(entry.reagents or {}) do reagents[#reagents + 1] = ReagentEntry(item) end
+    if #reagents == 0 then reagents[1] = { kind = "message", text = "Nothing to buy for this route." } end
+    page.reagents.list:Set(reagents)
+    page.track:SetChecked(api.IsTracked and api.IsTracked(skillLine) == true)
+    if currentCraft and currentCraft ~= autoSelected then
+        autoSelected = currentCraft
+        ns.SelectInSkillet(currentCraft, true)
+    end
 end
 
 ns.Tabs.Register({
     id = "route",
     title = "Route",
-    create = function(parent)
-        local page = CreateFrame("Frame", nil, parent)
+    create = function(host)
+        local page = CreateFrame("Frame", nil, host)
         page:SetAllPoints()
-        page.header = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        page.header:SetPoint("TOPLEFT", 12, -10)
-        page.header:SetPoint("RIGHT", -12, 0)
-        page.header:SetJustifyH("LEFT")
-        page.list = ns.Tabs.List(page, -30)
+        page.route = ns.List.Pane(page, "Route", 30)
+        ns.Tabs.Left(page.route)
+        page.reagents = ns.List.Pane(page, "Reagents  (have / need)")
+        ns.Tabs.Right(page.reagents)
+        page.track = CreateFrame("CheckButton", nil, page.route, "UICheckButtonTemplate")
+        page.track:SetSize(24, 24)
+        page.track:SetPoint("BOTTOMLEFT", 6, 4)
+        local label = page.route:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        label:SetPoint("LEFT", page.track, "RIGHT", 2, 0)
+        label:SetText("Track")
+        page.track:SetScript("OnClick", function(cb)
+            local api = SkillUpForever and SkillUpForever.API
+            if api and api.SetTracked then api.SetTracked(ns.OpenSkillLine(), cb:GetChecked() and true or false) end
+        end)
+        local vendor = CreateFrame("Button", nil, page.route, "UIPanelButtonTemplate")
+        vendor:SetSize(80, 22)
+        vendor:SetPoint("BOTTOMRIGHT", -8, 5)
+        vendor:SetText("Vendor")
+        vendor:SetScript("OnClick", function()
+            local api = SkillUpForever and SkillUpForever.API
+            if api and api.ShoppingTrip then api.ShoppingTrip(ns.OpenSkillLine()) end
+        end)
+        page:SetScript("OnShow", function() page.route.list:Top() end)
         return page
     end,
     refresh = Refresh,
