@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Bridge: Skillet<>SkillUp Forever
 ## Notes: Keeps you in Skillet while using SkillUp Forever, instead of flipping to Blizzard's Professions window.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: Skillet, SkillUpForever
 ## SavedVariables: BridgeSkilletSUFDB
