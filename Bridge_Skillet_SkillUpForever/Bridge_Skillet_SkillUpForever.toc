@@ -4,6 +4,8 @@
 ## Author: MatthewSokol
 ## Version: @project-version@
 ## Dependencies: Skillet, SkillUpForever
+## X-Bridge: Skillet, SkillUpForever
+## X-Bridge-Command: /sksf
 ## SavedVariables: BridgeSkilletSUFDB
 ## Category: Professions
 ## X-Website: https://github.com/MatthewSokol/Bridge-Skillet-SkillUpForever

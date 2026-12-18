@@ -86,41 +86,49 @@ end
 
 -- Feature files add their own settings rows below the logging dropdown.
 ns.settingRows = {}
-local panel
+-- The settings page: Esc > Options > AddOns > "Bridge: Skillet<>SkillUp Forever". It's named after the
+-- TOC title, so the Integrations hub (when installed) can show it on this bridge's tab. Registered at
+-- PLAYER_LOGIN, after every addon's files have run, so the hub's hooks see it.
+local TITLE = "Bridge: Skillet<>SkillUp Forever"
+local panel, category
 local function BuildPanel()
-    local f = CreateFrame("Frame", "BridgeSkilletSUFOptions", UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(400, 260)
-    f:SetPoint("CENTER")
-    f:SetFrameStrata("DIALOG")
-    f:EnableMouse(true)
-    f:SetMovable(true)
-    f:RegisterForDrag("LeftButton")
-    f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", f.StopMovingOrSizing)
-    tinsert(UISpecialFrames, "BridgeSkilletSUFOptions")
-    if f.TitleText then f.TitleText:SetText("Bridge: Skillet<>SkillUp Forever") end
+    local f = CreateFrame("Frame")
+    f.name = TITLE
+    local title = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    title:SetPoint("TOPLEFT", 16, -16)
+    title:SetText(TITLE)
     local label = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    label:SetPoint("TOPLEFT", 16, -34)
+    label:SetPoint("TOPLEFT", 16, -50)
     label:SetText("Chat logging")
-    Dropdown(f, "BridgeSkilletSUFLogDropDown", -50, function()
+    Dropdown(f, "BridgeSkilletSUFLogDropDown", -66, function()
         local list = { "off", "basic" }
         if ns.IsDevBuild() or ns.ChatLevel() == "verbose" then list[3] = "verbose" end
         return list
     end, ns.ChatLevel, ns.SetChatLevel)
-    local y = -88
+    local y = -104
     for _, build in ipairs(ns.settingRows) do y = build(f, y) end
     local status = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     status:SetPoint("TOPLEFT", 16, y - 8)
-    status:SetWidth(368)
+    status:SetWidth(560)
     status:SetJustifyH("LEFT")
     status:SetSpacing(3)
     f:SetScript("OnShow", function() status:SetText(table.concat(ns.StatusLines(), "\n")) end)
-    f:Hide()
+    if Settings and Settings.RegisterCanvasLayoutCategory then
+        category = Settings.RegisterCanvasLayoutCategory(f, TITLE)
+        Settings.RegisterAddOnCategory(category)
+    elseif InterfaceOptions_AddCategory then
+        InterfaceOptions_AddCategory(f)
+    end
     return f
 end
+-- /sksf settings: this bridge's tab in Integrations when that's loaded, else the Options page.
 function ns.OpenOptions()
-    panel = panel or BuildPanel()
-    panel:Show()
+    if Integrations and Integrations.Open then return Integrations.Open(ADDON_NAME) end
+    if category and Settings and Settings.OpenToCategory then
+        Settings.OpenToCategory(category.GetID and category:GetID() or category.ID)
+    elseif panel and InterfaceOptionsFrame_OpenToCategory then
+        InterfaceOptionsFrame_OpenToCategory(panel)
+    end
 end
 
 ns.commands = {}
@@ -157,7 +165,12 @@ end
 ns.installers = {}
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("ADDON_LOADED")
-ev:SetScript("OnEvent", function(_, _, name)
+ev:RegisterEvent("PLAYER_LOGIN")
+ev:SetScript("OnEvent", function(_, event, name)
+    if event == "PLAYER_LOGIN" then
+        panel = panel or BuildPanel()
+        return
+    end
     if name ~= ADDON_NAME then return end
     BridgeSkilletSUFDB = BridgeSkilletSUFDB or {}
     ev:UnregisterEvent("ADDON_LOADED")
