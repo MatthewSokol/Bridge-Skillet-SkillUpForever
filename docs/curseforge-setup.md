@@ -21,7 +21,7 @@ CurseForge > Create Project > World of Warcraft > Addon. Then send the Project I
 
 - 2.1 **"Integration:" is the family name.** Every bridge starts with it, so the series reads as one set next to the Integrations hub, and a CurseForge search for "integration" lists them together. "Bridge" alone collides with an existing Forever addon called Bridge.
 - 2.2 **Both addon names, spelled as their own pages spell them.** Players search for the addons they already have ("skillet skillup"), and CurseForge's Relevancy sort favours words in the name. 38 characters.
-- 2.3 **" + " instead of "<>".** CurseForge strips angle brackets from slugs and may sanitize them in names, and "Skillet<>SkillUp" is one search token where "Skillet + SkillUp" is two. In game the TOC title can match exactly (see 5.1).
+- 2.3 **" + " instead of "<>".** CurseForge strips angle brackets from slugs and may sanitize them in names, and "Skillet<>SkillUp" is one search token where "Skillet + SkillUp" is two. The in-game title in the AddOns list is the same.
 
 ## 3 Logo prompt for ChatGPT
 
@@ -51,5 +51,4 @@ Three images, each with its caption as the CurseForge image title. Check each fo
 
 ## 5 Later
 
-- 5.1 In-game title: rename `## Title` to match the listing (and teach Integrations to recognise the new prefix).
-- 5.2 A demo tour (`/sksf demo`) and its shots mode are needed by the house rules; the bridge has none yet. Its Route and Shopping tabs need SkillUp data, so a demo would stage a made-up route.
+- 5.1 A demo tour (`/sksf demo`) and its shots mode are needed by the house rules; the bridge has none yet. Its Route and Shopping tabs need SkillUp data, so a demo would stage a made-up route.

@@ -1,8 +1,8 @@
-# Bridge: Skillet<>SkillUp Forever
+# Integration: Skillet + SkillUp Forever
 
 WoW **Forever** addon (interface 16001). The addon lives in `Bridge_Skillet_SkillUpForever/`; `README.md` documents it.
 
-Bridges between two addons are named `Bridge: A<>B` (TOC title); the folder is `Bridge_A_B`, since Windows folder names can't hold `<`, `>` or `:`.
+Bridges between two addons are named `Integration: A + B` (TOC title, and the CurseForge name); the folder stays `Bridge_A_B`, since folder names can't hold `:` and renaming the folder would lose saved settings.
 
 Bridges follow the Integrations pattern (`C:\Users\Matt\code\Integrations`, README "For bridge authors"): `## X-Bridge` names the two folders, `## X-Bridge-Command` the slash command, the settings are an Esc > Options page named exactly after the TOC title (registered at PLAYER_LOGIN), and `/sksf settings` calls `Integrations.Open(<folder>)` when Integrations is loaded. `tools/test.js` checks it.
 

@@ -31,7 +31,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 ## 4 Settings in Esc > Options and Integrations · 0 / 4
 
-- [ ] 4.1 After a full game restart, Esc > Options > AddOns lists "Bridge: Skillet<>SkillUp Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
+- [ ] 4.1 After a full game restart, Esc > Options > AddOns lists "Integration: Skillet + SkillUp Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
 - [ ] 4.2 With Integrations installed, `/sksf` and `/sksf settings` open Integrations on this bridge's tab, showing the same page [beta]
 - [ ] 4.3 With Integrations disabled, `/sksf settings` opens Esc > Options on this bridge's page [release]
 - [ ] 4.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]

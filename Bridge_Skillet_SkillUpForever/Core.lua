@@ -1,10 +1,10 @@
--- Bridge: Skillet<>SkillUp Forever. Core: chat logging, the settings window and /sksf.
+-- Integration: Skillet + SkillUp Forever. Core: chat logging, the settings window and /sksf.
 -- The bridge only reads the other two addons' data and calls or wraps their own functions; it
 -- never edits their saved data, and never crafts.
 local ADDON_NAME, ns = ...
 _G.BridgeSkilletSUF = ns -- for /dump; not an API
 
-function ns.Print(msg) print("|cff33ff99Bridge Skillet<>SkillUp|r: " .. msg) end
+function ns.Print(msg) print("|cff33ff99Skillet + SkillUp|r: " .. msg) end
 
 -- Chat logging: off, basic or verbose (/sksf log, the settings dropdown). Routine lines only:
 -- warnings and replies to commands always print. Default off on every build; only an explicit
@@ -86,10 +86,10 @@ end
 
 -- Feature files add their own settings rows below the logging dropdown.
 ns.settingRows = {}
--- The settings page: Esc > Options > AddOns > "Bridge: Skillet<>SkillUp Forever". It's named after the
+-- The settings page: Esc > Options > AddOns > "Integration: Skillet + SkillUp Forever". It's named after the
 -- TOC title, so the Integrations hub (when installed) can show it on this bridge's tab. Registered at
 -- PLAYER_LOGIN, after every addon's files have run, so the hub's hooks see it.
-local TITLE = "Bridge: Skillet<>SkillUp Forever"
+local TITLE = "Integration: Skillet + SkillUp Forever"
 local panel, category
 local function BuildPanel()
     local f = CreateFrame("Frame")

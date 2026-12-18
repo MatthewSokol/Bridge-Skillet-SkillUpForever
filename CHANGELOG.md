@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- **New name:** the bridge is now called "Integration: Skillet + SkillUp Forever" in the AddOns list and Esc > Options, the same name it uses on CurseForge. Settings are kept.
 - **Settings in Esc > Options and Integrations:** the settings are now a page in Esc > Options > AddOns instead of a separate window. With the Integrations hub installed, `/sksf` opens this bridge's tab there, and Integrations can recommend the bridge to players who have the two addons it connects.
 
 ### Added
