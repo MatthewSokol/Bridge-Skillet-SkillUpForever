@@ -2,7 +2,7 @@
 
 A standing checklist: each unit of work adds its group under 2, so it always holds everything the next release needs tested. Every row starts with an outline id. `auto executed` rows Claude runs; untagged rows are yours, in game. A problem written on a row is a failed test and blocks the release unless you defer it.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 16 rows.**
+**Waiting since the last release** (none yet: the first will be 0.1.0): **3 changes, 20 rows.**
 
 ## 1 Automated · 0 / 1
 
@@ -28,3 +28,10 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [beta]
 - [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [release]
 - [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [release]
+
+## 4 Settings in Esc > Options and Integrations · 0 / 4
+
+- [ ] 4.1 After a full game restart, Esc > Options > AddOns lists "Bridge: Skillet<>SkillUp Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
+- [ ] 4.2 With Integrations installed, `/sksf` and `/sksf settings` open Integrations on this bridge's tab, showing the same page [beta]
+- [ ] 4.3 With Integrations disabled, `/sksf settings` opens Esc > Options on this bridge's page [release]
+- [ ] 4.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]
