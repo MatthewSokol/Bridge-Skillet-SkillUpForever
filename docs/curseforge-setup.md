@@ -2,7 +2,7 @@
 
 ## 1 Create the project (your account)
 
-Created: project **1885631**, https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (unpublished until the first Beta). The ID is in the TOC as `## X-Curse-Project-ID`, and goes in Integrations' library so its Get buttons link here instead of a search.
+Created: project **1885631**, https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (unpublished until the first Beta). The ID is in the TOC as `## X-Curse-Project-ID`, and once the first Beta publishes, the page's URL goes in Integrations' `Library.lua` (`url`, nil until then) so its Get buttons link here instead of a search.
 
 | Field | Value |
 | --- | --- |
