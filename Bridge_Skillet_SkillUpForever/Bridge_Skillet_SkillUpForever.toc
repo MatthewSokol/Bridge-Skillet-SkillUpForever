@@ -9,6 +9,7 @@
 ## SavedVariables: BridgeSkilletSUFDB
 ## Category: Professions
 ## IconTexture: Interface\AddOns\Bridge_Skillet_SkillUpForever\Icon
+## X-Curse-Project-ID: 1885631
 ## X-Website: https://github.com/MatthewSokol/Bridge-Skillet-SkillUpForever
 ## X-License: MIT
 

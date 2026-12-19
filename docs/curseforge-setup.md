@@ -2,7 +2,7 @@
 
 ## 1 Create the project (your account)
 
-CurseForge > Create Project > World of Warcraft > Addon. Then send the Project ID back: it goes in the TOC as `## X-Curse-Project-ID`, and in Integrations' library so its Get buttons link here instead of a search. The project can stay unpublished until the first Beta.
+Created: project **1885631**, https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (unpublished until the first Beta). The ID is in the TOC as `## X-Curse-Project-ID`, and goes in Integrations' library so its Get buttons link here instead of a search.
 
 | Field | Value |
 | --- | --- |
