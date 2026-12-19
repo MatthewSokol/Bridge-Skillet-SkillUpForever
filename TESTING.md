@@ -11,27 +11,27 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 ## 2 Stop the flip to Blizzard's window · 0 / 8
 
 - [ ] 2.1 After a full game restart, `/sksf status` says Skillet and SkillUp Forever are ready, Skillet-only selection is on and SkillUp clicks open in Skillet, with no red lines and no Lua errors [beta]
-- [ ] 2.2 Open a profession: Skillet shows, and Blizzard's window doesn't stay up. `/sksf flips` records nothing for a plain open [beta]
+- [ ] 2.2 Open a profession: Skillet shows, and Blizzard's window doesn't stay up. `/sksf flips` records nothing for a plain open [backlog]
 - [ ] 2.3 Pick a recipe in Skillet and craft it with Skillet's Create button: it crafts and the window stays Skillet [beta]
-- [ ] 2.4 Craft a potion (or another recipe that used to be refused) from Skillet without a `/reload` first: it crafts [beta]
-- [ ] 2.5 With Skillet open on a profession, click one of that profession's learned recipes in SkillUp's tracker or Route: Skillet selects it, and no "Open ... from your spellbook" line appears [beta]
-- [ ] 2.6 Click an unlearned recipe the same way: chat says it isn't in Skillet's list, and nothing else happens [release]
-- [ ] 2.7 If the window still flips to Blizzard's at any point, `/sksf flips` lists it with an addon file in "by:" (tell Claude, it reads the details from disk) [beta]
-- [ ] 2.8 `/sksf` opens the settings; the chat logging dropdown and "Also select recipes in Blizzard's window" keep their choice after `/reload` [release]
+- [ ] 2.4 Craft a potion (or another recipe that used to be refused) from Skillet without a `/reload` first: it crafts [release]
+- [ ] 2.5 With Skillet open on a profession, click one of that profession's learned recipes in SkillUp's tracker or Route: Skillet selects it, and no "Open ... from your spellbook" line appears [release]
+- [ ] 2.6 Click an unlearned recipe the same way: chat says it isn't in Skillet's list, and nothing else happens [backlog]
+- [ ] 2.7 If the window still flips to Blizzard's at any point, `/sksf flips` lists it with an addon file in "by:" (tell Claude, it reads the details from disk) [backlog]
+- [ ] 2.8 `/sksf` opens the settings; the chat logging dropdown and "Also select recipes in Blizzard's window" keep their choice after `/reload` [backlog]
 
 ## 3 Route and Shopping tabs on Skillet · 0 / 7
 
-- [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [beta]
-- [ ] 3.2 Route looks like SkillUp's own Route page: steps with recipe icons in skill-up colours on the left, the next one highlighted gold, reagents with have / need bars on the right, your rank in the title [beta]
+- [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [release]
+- [ ] 3.2 Route looks like SkillUp's own Route page: steps with recipe icons in skill-up colours on the left, the next one highlighted gold, reagents with have / need bars on the right, your rank in the title [release]
 - [ ] 3.3 With Route open, the highlighted next step is selected in Skillet: pressing Skillet's Create makes it. Clicking another craft step selects that one instead, and the tab stays on Route [beta]
-- [ ] 3.4 Clicking a train or buy step on Route sets a waypoint (map or TomTom arrow) [release]
-- [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [beta]
-- [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [release]
-- [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [release]
+- [ ] 3.4 Clicking a train or buy step on Route sets a waypoint (map or TomTom arrow) [backlog]
+- [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [release]
+- [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [backlog]
+- [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [backlog]
 
 ## 4 Settings in Esc > Options and Integrations · 0 / 4
 
-- [ ] 4.1 After a full game restart, Esc > Options > AddOns lists "Integration: Skillet + SkillUp Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
-- [ ] 4.2 With Integrations installed, `/sksf` and `/sksf settings` open Integrations on this bridge's tab, showing the same page [beta]
-- [ ] 4.3 With Integrations disabled, `/sksf settings` opens Esc > Options on this bridge's page [release]
-- [ ] 4.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]
+- [ ] 4.1 After a full game restart, Esc > Options > AddOns lists "Integration: Skillet + SkillUp Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [backlog]
+- [ ] 4.2 With Integrations installed, `/sksf` and `/sksf settings` open Integrations on this bridge's tab, showing the same page [release]
+- [ ] 4.3 With Integrations disabled, `/sksf settings` opens Esc > Options on this bridge's page [backlog]
+- [ ] 4.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [backlog]
