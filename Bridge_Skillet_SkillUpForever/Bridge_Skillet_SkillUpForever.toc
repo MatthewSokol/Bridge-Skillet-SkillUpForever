@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Integration: Skillet + SkillUp Forever
-## Notes: Keeps you in Skillet while using SkillUp Forever, instead of flipping to Blizzard's Professions window.
+## Notes: Keeps you in Skillet while you level professions with SkillUp Forever: its route and shopping list as Skillet tabs, and no window flips.
 ## Author: MatthewSokol
 ## Version: @project-version@
 ## Dependencies: Skillet, SkillUpForever
@@ -8,6 +8,7 @@
 ## X-Bridge-Command: /sksf
 ## SavedVariables: BridgeSkilletSUFDB
 ## Category: Professions
+## IconTexture: Interface\AddOns\Bridge_Skillet_SkillUpForever\Icon
 ## X-Website: https://github.com/MatthewSokol/Bridge-Skillet-SkillUpForever
 ## X-License: MIT
 
