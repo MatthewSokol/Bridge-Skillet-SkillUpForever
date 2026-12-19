@@ -49,9 +49,9 @@ The bridge never crafts, casts or buys anything. Crafting stays on Skillet's own
 <!-- feature-status:start -->
 ## Feature status
 
-### In development
+### In Alpha
 
-Done, not released yet.
+In the Alpha version: untested, for testers only. Set the addon's release type to Alpha to get it.
 
 - **Flip log:** whenever Blizzard's Professions window takes over from Skillet, the bridge saves when and what caused it; `/sksf flips` shows the last five.
 - **Skillet-only selection:** picking a recipe in Skillet no longer also selects it in Blizzard's hidden window, which can make the game refuse some crafts until `/reload`. A setting turns Skillet's own behavior back on.
