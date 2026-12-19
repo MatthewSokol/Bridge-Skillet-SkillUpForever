@@ -41,13 +41,12 @@ Send me the image: I'll make `docs/icon.png` (400x400), `Icon.tga` (64x64) for t
 
 ## 4 Screenshots
 
-Three images, each with its caption as the CurseForge image title. Check each for your character's name (Skillet's title bar, a crafter or queue owner) and hide it.
+Two images (trimmed for a quick sitting), each with its caption as the CurseForge image title. Check each for your character's name (Skillet's title bar, a crafter or queue owner) and hide it.
 
 | Id | Shot | Caption |
 | --- | --- | --- |
-| 4.1 | Skillet open with the Route tab: SkillUp's route, the next craft selected, Create in reach | SkillUp's route as a Skillet tab: the next craft is already selected. |
-| 4.2 | Skillet's Shopping tab with SkillUp's shopping list | The shopping list for the open profession, right in Skillet. |
-| 4.3 | Clicking a recipe in SkillUp's tracker selects it in Skillet | Click a recipe in SkillUp and Skillet selects it. |
+| 4.1 | `docs/screenshots/route-tab.png`: Skillet open with the Route tab: SkillUp's route, the next craft selected, Create in reach | SkillUp's route as a Skillet tab: the next craft is already selected. |
+| 4.2 | `docs/screenshots/shopping-tab.png`: Skillet's Shopping tab with SkillUp's shopping list | The shopping list for the open profession, right in Skillet. |
 
 ## 5 Later
 
