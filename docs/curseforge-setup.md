@@ -13,8 +13,8 @@ CurseForge > Create Project > World of Warcraft > Addon. Then send the Project I
 | 1.5 Primary category | Professions |
 | 1.6 Other categories | none |
 | 1.7 License | MIT |
-| 1.8 Description | Paste `README.md` from the title down |
-| 1.9 Logo | `docs/icon.png` (400x400), made from the prompt in section 3 |
+| 1.8 Description | Paste `README.md` from the first paragraph down (the page shows the name already) |
+| 1.9 Logo | `docs/icon.png` (400x400, made from section 3's prompt; source in `docs/icon-source.png`, in game `Icon.tga`) |
 | 1.10 Relations | Required dependencies: Skillet, SkillUp Forever. Optional: Integrations |
 
 ## 2 Why this name
