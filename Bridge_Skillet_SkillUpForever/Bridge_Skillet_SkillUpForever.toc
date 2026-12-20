@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Integration: Skillet + SkillUp Forever
 ## Notes: Keeps you in Skillet while you level professions with SkillUp Forever: its route and shopping list as Skillet tabs, and no window flips.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: Skillet, SkillUpForever
 ## X-Bridge: Skillet, SkillUpForever
