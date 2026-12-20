@@ -21,3 +21,9 @@ List.lua
 Tabs.lua
 RoutePage.lua
 ShoppingPage.lua
+Demo.lua
+Tour.lua
+WhatsNew.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@
