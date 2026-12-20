@@ -13,6 +13,10 @@ local lastRecipe, lastAt
 
 -- `quiet`: the Route tab's own pick of the next step, which only logs.
 function ns.SelectInSkillet(recipeID, quiet)
+    if ns.demo then -- the tour's recipes are made up: show what the click does, select nothing
+        if not quiet then ns.Print("In the tour this only shows the click: on your own route it selects the recipe in Skillet.") end
+        return false
+    end
     local lookup = Skillet.data and Skillet.data.skillIndexLookup
     local index = lookup and lookup[recipeID]
     local name = C_Spell.GetSpellName(recipeID) or ("recipe " .. recipeID)

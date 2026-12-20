@@ -21,7 +21,7 @@ local function StepEntry(api, skillLine, index, step, colors, isCurrent)
             detail = step.detail and ("Skill " .. step.detail), current = isCurrent,
             click = function() ns.SelectInSkillet(step.spellID) end,
             tooltip = function(tip)
-                if step.itemID then tip:SetItemByID(step.itemID) else tip:SetText(step.text or "") end
+                if step.itemID then ns.ItemTooltip(tip, step.itemID) else tip:SetText(step.text or "") end
                 tip:AddLine("Click: select it for Skillet's Create button", 0.6, 0.8, 1)
             end,
         }
@@ -53,7 +53,7 @@ local function ReagentEntry(item)
             SOURCE_TEXT[item.source] or ""),
         detailColor = enough and ns.Colors.green or HIGHLIGHT_FONT_COLOR,
         bar = item.have and { have = item.have, need = item.need } or nil,
-        tooltip = function(tip) tip:SetItemByID(item.itemID) end,
+        tooltip = function(tip) ns.ItemTooltip(tip, item.itemID) end,
         click = function()
             local _, link = C_Item.GetItemInfo(item.itemID)
             if link and IsModifiedClick() then HandleModifiedItemClick(link) end
@@ -68,7 +68,7 @@ local function Message(page, text)
 end
 
 local function Refresh(page, skillLine)
-    local api = SkillUpForever and SkillUpForever.API
+    local api = ns.Source()
     if not (api and api.Professions) then return Message(page, "SkillUp Forever isn't loaded.") end
     if not skillLine then return Message(page, "Open a profession to see its route.") end
     local list, reason = api.Professions({ steps = 25, recipes = 25 })
@@ -115,7 +115,7 @@ ns.Tabs.Register({
         label:SetPoint("LEFT", page.track, "RIGHT", 2, 0)
         label:SetText("Track")
         page.track:SetScript("OnClick", function(cb)
-            local api = SkillUpForever and SkillUpForever.API
+            local api = ns.Source()
             if api and api.SetTracked then api.SetTracked(ns.OpenSkillLine(), cb:GetChecked() and true or false) end
         end)
         local vendor = CreateFrame("Button", nil, page.route, "UIPanelButtonTemplate")
@@ -123,7 +123,7 @@ ns.Tabs.Register({
         vendor:SetPoint("BOTTOMRIGHT", -8, 5)
         vendor:SetText("Vendor")
         vendor:SetScript("OnClick", function()
-            local api = SkillUpForever and SkillUpForever.API
+            local api = ns.Source()
             if api and api.ShoppingTrip then api.ShoppingTrip(ns.OpenSkillLine()) end
         end)
         page:SetScript("OnShow", function() page.route.list:Top() end)

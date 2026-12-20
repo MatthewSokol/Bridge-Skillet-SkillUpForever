@@ -24,7 +24,7 @@ local function ItemEntry(row)
         detail = string.format("%s / %d  %s", row.have and tostring(row.have) or "?", row.need or 0, Money(row.cost)),
         detailColor = missing == 0 and ns.Colors.green or HIGHLIGHT_FONT_COLOR,
         bar = row.have and { have = row.have, need = row.need or 0 } or nil,
-        tooltip = function(tip) tip:SetItemByID(row.itemID) end,
+        tooltip = function(tip) ns.ItemTooltip(tip, row.itemID) end,
         click = function()
             local _, link = C_Item.GetItemInfo(row.itemID)
             if link and IsModifiedClick() then HandleModifiedItemClick(link) end
@@ -39,7 +39,7 @@ local function Show(page, items, summary, trackable)
 end
 
 local function Refresh(page, skillLine)
-    local api = SkillUpForever and SkillUpForever.API
+    local api = ns.Source()
     local function Note(text) return { { kind = "message", text = text } } end
     if not (api and api.ShoppingList) then return Show(page, Note("SkillUp Forever isn't loaded."), {}, false) end
     if not skillLine then return Show(page, Note("Open a profession to see its shopping list."), {}, false) end
@@ -89,12 +89,12 @@ ns.Tabs.Register({
         page.summary = ns.List.Pane(page, "Summary", 30)
         ns.Tabs.Right(page.summary)
         local trip = Button(page.summary, "Plan trip", function()
-            local api = SkillUpForever and SkillUpForever.API
+            local api = ns.Source()
             if api and api.ShoppingTrip then api.ShoppingTrip(ns.OpenSkillLine()) end
         end)
         trip:SetPoint("BOTTOMRIGHT", -8, 5)
         page.track = Button(page.summary, "Track it", function()
-            SkillUpForever.API.SetTracked(ns.OpenSkillLine(), true)
+            ns.Source().SetTracked(ns.OpenSkillLine(), true)
             ns.Tabs.Refresh()
         end)
         page.track:SetPoint("RIGHT", trip, "LEFT", -6, 0)

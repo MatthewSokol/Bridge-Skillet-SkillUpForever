@@ -11,6 +11,7 @@ function ns.Print(msg) print("|cff33ff99Skillet + SkillUp|r: " .. msg) end
 -- choice is saved.
 local LOG_LEVEL = { off = 0, basic = 1, verbose = 2 }
 local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+function ns.Version() return (GetMeta and GetMeta(ADDON_NAME, "Version")) or "" end
 function ns.IsDevBuild()
     local v = (GetMeta and GetMeta(ADDON_NAME, "Version")) or ""
     return v == "" or v:find("@project%-version@") ~= nil or v:find("%-g%x+") ~= nil
@@ -45,8 +46,24 @@ function ns.WhenSkillUp(fn, tries)
     C_Timer.After(1, function() ns.WhenSkillUp(fn, tries + 1) end)
 end
 
--- The profession the client has open (SkillUp's skill line ids), or nil.
+-- Where the tabs read SkillUp's data: its public API, or the tour's made-up copy while the demo runs
+-- (Demo.lua), so the real tabs draw either one.
+function ns.Source()
+    if ns.demo then return ns.demo.api end
+    return SkillUpForever and SkillUpForever.API
+end
+
+-- An item's tooltip. In the demo it's drawn from the name alone, so no other addon adds real prices or
+-- counts to made-up rows (demo.md, section 4).
+function ns.ItemTooltip(tip, itemID)
+    if not ns.demo then return tip:SetItemByID(itemID) end
+    tip:SetText(C_Item.GetItemNameByID(itemID) or ("item " .. itemID))
+    tip:AddLine("Made-up tour data", 0.6, 0.6, 0.6)
+end
+
+-- The profession the client has open (SkillUp's skill line ids), or nil. The demo's, while it runs.
 function ns.OpenSkillLine()
+    if ns.demo then return ns.demo.skillLine end
     local info = C_TradeSkillUI.GetBaseProfessionInfo and C_TradeSkillUI.GetBaseProfessionInfo()
     return info and info.professionID
 end
@@ -172,6 +189,7 @@ ev:SetScript("OnEvent", function(_, event, name)
         return
     end
     if name ~= ADDON_NAME then return end
+    ns.freshInstall = BridgeSkilletSUFDB == nil -- no saved data at all: the Welcome popup (WhatsNew.lua)
     BridgeSkilletSUFDB = BridgeSkilletSUFDB or {}
     ev:UnregisterEvent("ADDON_LOADED")
     for _, install in ipairs(ns.installers) do install() end
