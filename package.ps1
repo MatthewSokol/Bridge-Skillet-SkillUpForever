@@ -27,7 +27,7 @@ if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 $stamp = [DateTimeOffset]::new([DateTime]::UtcNow.Date, [TimeSpan]::Zero)
 # Dev-only files (the TOC's #@do-not-package@ block, like the CurseForge packager) stay out of the zip.
-$devOnly = @()
+$devOnly = @("DemoShots.lua")
 $files = @(Get-ChildItem $src -Recurse -File | Where-Object { $devOnly -notcontains $_.Name })
 $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
