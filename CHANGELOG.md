@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- **Demo tour:** `/sksf demo` walks through the Route and Shopping tabs on a made-up Alchemy route in Skillet's real window, with a small panel (Back, Next, End tour) and a DEMO label. Nothing is saved, and waypoints and trips are off in the tour.
+- **Welcome and What's new popups:** once after a fresh install or an upgrade, with a Take the tour button. `/sksf whatsnew` shows it again.
+
+### Changed
+- **Author:** shown as ViperXpyro in the AddOns list.
+
 ## [0.1.0] - 2026-12-19
 
 ### Changed

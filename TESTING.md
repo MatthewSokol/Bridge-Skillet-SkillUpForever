@@ -35,3 +35,11 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 4.2 With Integrations installed, `/sksf` and `/sksf settings` open Integrations on this bridge's tab, showing the same page [release] [P2]
 - [ ] 4.3 With Integrations disabled, `/sksf settings` opens Esc > Options on this bridge's page [backlog] [P4]
 - [ ] 4.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [backlog] [P4]
+
+## 5 Demo tour and popups · 0 / 5
+
+- [ ] 5.1 With a profession open, `/sksf demo`: the tour panel sits beside Skillet with a DEMO label on the window; Route shows the made-up Alchemy route 62 / 150, Skillet's title says Demo Crafter; Next walks to Shopping; End tour puts your own route and title back [beta] [P1]
+- [ ] 5.2 After a full game restart, the What's new popup shows once with the 1.0.0 lines; `/reload` doesn't show it again [release] [P2]
+- [ ] 5.3 With no profession open, click Take the tour (`/sksf whatsnew`): chat says to open a profession, and opening one starts the tour [release] [P2]
+- [ ] 5.4 Closing Skillet during the tour ends it, and chat says your route is back [backlog] [P3]
+- [ ] 5.5 In the tour, hovering a reagent shows only its name and "Made-up tour data", and Plan trip says it's off in the tour [backlog] [P3]

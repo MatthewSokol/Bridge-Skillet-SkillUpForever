@@ -41,7 +41,7 @@ Send me the image: I'll make `docs/icon.png` (400x400), `Icon.tga` (64x64) for t
 
 ## 4 Screenshots
 
-Two images (trimmed for a quick sitting), each with its caption as the CurseForge image title. Check each for your character's name (Skillet's title bar, a crafter or queue owner) and hide it.
+Two images (trimmed for a quick sitting), each with its caption as the CurseForge image title, staged with the demo: open any profession, `/sksf demo route` (or `shopping`), then `/sksf demo shots`. The title then says Demo Crafter; still check each image for real names (chat, nameplates) and hide them.
 
 | Id | Shot | Caption |
 | --- | --- | --- |
