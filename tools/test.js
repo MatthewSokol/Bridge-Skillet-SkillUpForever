@@ -43,5 +43,34 @@ test("follows the Integrations bridge pattern", () => {
   if (!core.includes("Integrations.Open(ADDON_NAME)")) throw new Error("settings don't open the Integrations tab");
 });
 
+// The demo and the popups (wow-mod-dev demo.md and whats-new.md).
+const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+test("screenshot mode is dev only", () => {
+  if (!/#@do-not-package@\r?\nDemoShots\.lua\r?\n#@end-do-not-package@/.test(toc)) throw new Error("DemoShots.lua isn't in the TOC's do-not-package block");
+  if (!/\$devOnly = @\("DemoShots\.lua"\)/.test(fs.readFileSync(path.join(__dirname, "..", "package.ps1"), "utf8"))) throw new Error("package.ps1 ships DemoShots.lua");
+});
+test("item tooltips go through ns.ItemTooltip (no real tooltips on demo rows)", () => {
+  for (const f of lua) read(f).split(/\r?\n/).forEach((line, i) => {
+    if (/SetItemByID/.test(line) && !/function ns\.ItemTooltip|return tip:SetItemByID\(itemID\)/.test(line)) throw new Error(`${f}:${i + 1}`);
+  });
+});
+test("the pages read SkillUp through ns.Source()", () => {
+  for (const f of ["RoutePage.lua", "ShoppingPage.lua"]) {
+    const code = read(f).split(/\r?\n/).filter((l) => !l.trim().startsWith("--")).join("\n");
+    if (/SkillUpForever\.API/.test(code)) throw new Error(f + " reads SkillUpForever.API directly");
+  }
+});
+test("What's new: versions descending, X.Y.Z, lines of 90 characters or less", () => {
+  const block = read("WhatsNew.lua").match(/ns\.WhatsNew = \{([\s\S]*?)\n\}/)[1];
+  const versions = [...block.matchAll(/v = "([^"]+)"/g)].map((m) => m[1]);
+  if (!versions.length) throw new Error("no entries");
+  const num = (v) => v.split(".").reduce((a, n) => a * 1000 + Number(n), 0);
+  versions.forEach((v, i) => {
+    if (!/^\d+\.\d+\.\d+$/.test(v)) throw new Error(v + " isn't X.Y.Z");
+    if (i && num(v) >= num(versions[i - 1])) throw new Error("not newest first at " + v);
+  });
+  for (const m of block.matchAll(/^\s+"([^"]*)"/gm)) if (m[1].length > 90) throw new Error("too long: " + m[1]);
+});
+
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
