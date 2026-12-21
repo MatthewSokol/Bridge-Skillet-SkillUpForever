@@ -18,6 +18,9 @@
 - **Prices show on the Shopping tab:** item costs and the Summary total were blank on Forever; they now show in gold, silver and copper.
 - **No more "item 765" rows or question-mark icons:** the Route and Shopping tabs redraw as soon as the game has an item's name, and craft steps show the crafted item's icon.
 
+### Known issues
+- **Not fully tested in game yet:** 1.0.0 shipped straight to Release. The demo tour and both tabs were seen working on made-up data; these still wait for a play test: crafting from Skillet stays in Skillet, the next route step is selected for Create, SkillUp clicks select the recipe in Skillet, the tabs on a real route and shopping list, Integrations' tab for this bridge, the What's new popup after an upgrade, and Take the tour with no profession open. Report anything odd in the CurseForge comments.
+
 ## [0.1.0] - 2026-12-19
 
 ### Changed
