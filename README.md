@@ -2,6 +2,8 @@
 
 Level your professions with SkillUp Forever without ever leaving Skillet. SkillUp's route and shopping list become tabs on Skillet's window, the next craft is already selected, and the window stops flipping to Blizzard's Professions window.
 
+![The Route tab: SkillUp's route in Skillet, the next craft already selected](docs/screenshots/route-tab.png)
+
 ## What makes Integration: Skillet + SkillUp Forever different
 
 - SkillUp Forever draws its pages on Blizzard's Professions window, which Skillet hides. This puts its route and shopping list inside Skillet instead, so you never switch windows.
@@ -18,6 +20,8 @@ Level your professions with SkillUp Forever without ever leaving Skillet. SkillU
 - **Flip log:** whenever Blizzard's window takes over, the bridge saves when and what caused it. `/sksf flips` shows the last five.
 
 SkillUp's Gear and Buffs pages have no public API yet, so they stay in Blizzard's window.
+
+![The Shopping tab: what the route still needs, by gather, vendor and auction house](docs/screenshots/shopping-tab.png)
 
 ## How to use
 
