@@ -89,5 +89,23 @@ test("tab panes cover Skillet's whole region, title strip included", () => {
   }
 });
 
+test("every demo item has a name to show before the client caches it", () => {
+  const demo = fs.readFileSync(path.join(dir, "Demo.lua"), "utf8");
+  const names = new Set([...((demo.match(/local NAMES = \{([\s\S]*?)\n\}/) || [])[1] || "").matchAll(/\[(\d+)\]/g)].map((m) => m[1]));
+  if (!names.size) throw new Error("no NAMES table in Demo.lua");
+  const used = [...demo.matchAll(/Craft\(\d+, (\d+)|Reagent\((\d+)|itemID = (\d+)/g)].map((m) => m[1] || m[2] || m[3]);
+  const missing = used.filter((id) => !names.has(id));
+  if (missing.length) throw new Error("no name for item " + [...new Set(missing)].join(", "));
+});
+
+test("coins and item names go through ns.Money and ns.ItemName", () => {
+  for (const f of lua) {
+    if (f === "Core.lua") continue;
+    const src = fs.readFileSync(path.join(dir, f), "utf8").replace(/--[^\n]*/g, "");
+    if (/GetCoinTextureString/.test(src)) throw new Error(f + " formats coins itself (Forever has it in C_CurrencyInfo only)");
+    if (/GetItemNameByID/.test(src)) throw new Error(f + " reads item names itself; use ns.ItemName");
+  }
+});
+
 console.log(failed ?`${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);
