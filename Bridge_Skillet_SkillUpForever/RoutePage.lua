@@ -9,9 +9,15 @@ local TRAIN_ICON = "Interface\\Icons\\INV_Misc_Book_11"
 local SOURCE_TEXT = { gather = "gather", vendor = "vendor", auction = "AH", unknown = "no price" }
 local autoSelected -- the recipe last selected for the next step, so a refresh never overrides your pick
 
+-- The crafted item's icon first: on Forever a recipe spell's own texture can be the generic
+-- question mark (screenshot sitting 8, 2026-12-21).
+local QUESTION_MARK = 134400
 local function Icon(step)
-    local icon = step.spellID and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(step.spellID)
-    return icon or (step.itemID and C_Item.GetItemIconByID(step.itemID)) or TRAIN_ICON
+    local icon = step.itemID and C_Item.GetItemIconByID(step.itemID)
+    if icon and icon ~= QUESTION_MARK then return icon end
+    local spell = step.spellID and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(step.spellID)
+    if spell and spell ~= QUESTION_MARK then return spell end
+    return icon or spell or TRAIN_ICON
 end
 
 local function StepEntry(api, skillLine, index, step, colors, isCurrent)
@@ -41,11 +47,7 @@ local function StepEntry(api, skillLine, index, step, colors, isCurrent)
 end
 
 local function ReagentEntry(item)
-    local name = C_Item.GetItemNameByID(item.itemID)
-    if not name then
-        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(item.itemID) end
-        name = "item " .. item.itemID
-    end
+    local name = ns.ItemName(item.itemID, item.name)
     local enough = item.have ~= nil and item.have >= item.need
     return {
         icon = C_Item.GetItemIconByID(item.itemID) or 134400, text = name, color = HIGHLIGHT_FONT_COLOR,

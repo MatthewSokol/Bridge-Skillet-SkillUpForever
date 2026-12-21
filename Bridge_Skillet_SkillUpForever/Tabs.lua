@@ -108,7 +108,16 @@ ns.installers[#ns.installers + 1] = function()
     ev:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED")
     ev:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
     ev:RegisterEvent("BAG_UPDATE_DELAYED")
-    ev:SetScript("OnEvent", Refresh)
+    -- Item names and icons arrive one event per item: redraw once, a moment after the last, and only
+    -- while a tab page shows (rows drawn before then read "item 765" or a fallback name).
+    ev:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+    local pending
+    ev:SetScript("OnEvent", function(_, event)
+        if event ~= "GET_ITEM_INFO_RECEIVED" then return Refresh() end
+        if pending or not (host and host:IsShown()) then return end
+        pending = true
+        C_Timer.After(0.2, function() pending = nil; Refresh() end)
+    end)
     ns.WhenSkillUp(function(api)
         if api and api.Subscribe then api.Subscribe(Refresh) end
     end)

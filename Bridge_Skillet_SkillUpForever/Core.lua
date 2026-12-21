@@ -53,11 +53,27 @@ function ns.Source()
     return SkillUpForever and SkillUpForever.API
 end
 
+-- An item's name. When the client hasn't cached it yet, its data is requested (the tabs redraw on
+-- GET_ITEM_INFO_RECEIVED) and `fallback` shows meanwhile, so a row never reads "item 765" when the
+-- caller knows the name (the demo always does).
+function ns.ItemName(itemID, fallback)
+    local name = C_Item.GetItemNameByID(itemID)
+    if name then return name end
+    if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
+    return fallback or ("item " .. itemID)
+end
+
+-- Coins as text with icons. Forever has the formatter in C_CurrencyInfo only (as SkillUp uses it).
+function ns.Money(copper)
+    local fmt = (C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString) or GetCoinTextureString
+    return copper and fmt and fmt(math.floor(copper + 0.5)) or ""
+end
+
 -- An item's tooltip. In the demo it's drawn from the name alone, so no other addon adds real prices or
 -- counts to made-up rows (demo.md, section 4).
 function ns.ItemTooltip(tip, itemID)
     if not ns.demo then return tip:SetItemByID(itemID) end
-    tip:SetText(C_Item.GetItemNameByID(itemID) or ("item " .. itemID))
+    tip:SetText(ns.ItemName(itemID))
     tip:AddLine("Made-up tour data", 0.6, 0.6, 0.6)
 end
 

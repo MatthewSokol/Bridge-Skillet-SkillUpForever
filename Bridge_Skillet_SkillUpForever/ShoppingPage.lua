@@ -6,16 +6,10 @@ local _, ns = ...
 
 local SOURCES = { { "gather", "Gather" }, { "vendor", "Vendor" }, { "auction", "Auction house" }, { "unknown", "Unknown" } }
 
-local function Money(copper)
-    return copper and GetCoinTextureString and GetCoinTextureString(copper) or ""
-end
+local Money = ns.Money
 
 local function ItemEntry(row)
-    local name = C_Item.GetItemNameByID(row.itemID)
-    if not name then
-        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(row.itemID) end
-        name = "item " .. row.itemID
-    end
+    local name = ns.ItemName(row.itemID, row.name)
     local missing = row.missing or 0
     return {
         icon = C_Item.GetItemIconByID(row.itemID) or 134400,

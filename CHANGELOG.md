@@ -11,6 +11,8 @@
 
 ### Fixed
 - **Tab titles no longer overlap Skillet:** with the Route or Shopping tab open, Skillet's list header and the selected recipe's name no longer show through behind the pane titles. `/sksf status` checks it.
+- **Prices show on the Shopping tab:** item costs and the Summary total were blank on Forever; they now show in gold, silver and copper.
+- **No more "item 765" rows or question-mark icons:** the Route and Shopping tabs redraw as soon as the game has an item's name, and craft steps show the crafted item's icon.
 
 ## [0.1.0] - 2026-12-19
 
