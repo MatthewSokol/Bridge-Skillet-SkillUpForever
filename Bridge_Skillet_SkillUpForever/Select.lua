@@ -19,6 +19,7 @@ local function SetSelectedSkill(self, skillIndex)
     self:HideNotesWindow()
     self:ConfigureRecipeControls(false)
     self.selectedSkill = skillIndex
+    if ns.LagCount then ns.LagCount("select") end
     self:ScrollToSkillIndex(skillIndex)
     self:UpdateDetailWindow(skillIndex)
     self:ClickSkillButton(skillIndex)

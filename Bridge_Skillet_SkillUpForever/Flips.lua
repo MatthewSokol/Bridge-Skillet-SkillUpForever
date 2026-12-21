@@ -24,6 +24,7 @@ local function Record(why, stack)
         stack = stack or debugstack(3, 14, 0),
     })
     while #db.flips > MAX_FLIPS do table.remove(db.flips) end
+    if ns.LagMark then ns.LagMark("Blizzard's window took over from Skillet") end
     ns.Log("basic", why .. (ns.SkilletOpen() and " while Skillet was open" or "")
         .. ". /sksf flips shows why.")
 end

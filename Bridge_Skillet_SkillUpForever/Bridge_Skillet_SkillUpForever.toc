@@ -4,6 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: Skillet, SkillUpForever
+## OptionalDeps: LagLens
 ## X-Bridge: Skillet, SkillUpForever
 ## X-Bridge-Command: /sksf
 ## SavedVariables: BridgeSkilletSUFDB
@@ -24,6 +25,7 @@ ShoppingPage.lua
 Demo.lua
 Tour.lua
 WhatsNew.lua
+LagLensReports.lua
 #@do-not-package@
 DemoShots.lua
 #@end-do-not-package@

@@ -12,11 +12,14 @@ function ns.Tabs.Register(spec) pages[#pages + 1] = spec end
 
 local function Refresh()
     if not (host and host:IsShown()) then return end
+    local started = ns.LagRedrawStart and ns.LagRedrawStart()
     for _, p in ipairs(pages) do
         if p.id == current and p.frame then p.refresh(p.frame, ns.OpenSkillLine()) end
     end
+    if ns.LagRedrawDone then ns.LagRedrawDone(started) end
 end
 ns.Tabs.Refresh = Refresh
+function ns.Tabs.Current() return current end
 
 function ns.Tabs.Select(id)
     current = id
