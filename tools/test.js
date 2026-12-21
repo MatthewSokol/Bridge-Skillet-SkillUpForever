@@ -72,5 +72,22 @@ test("What's new: versions descending, X.Y.Z, lines of 90 characters or less", (
   for (const m of block.matchAll(/^\s+"([^"]*)"/gm)) if (m[1].length > 90) throw new Error("too long: " + m[1]);
 });
 
-console.log(failed ? `${failed} failed` : "all passed");
+test("tab panes cover Skillet's whole region, title strip included", () => {
+  const tabs = fs.readFileSync(path.join(dir, "Tabs.lua"), "utf8");
+  const place = (tabs.match(/local function Place\(pane, region\)([\s\S]*?)\nend/) || [])[1];
+  if (!place) throw new Error("no Place(pane, region) in Tabs.lua");
+  if (!/:SetAllPoints\(region\)/.test(place)) throw new Error("the cover doesn't fill the whole region");
+  if (!/SetColorTexture\([^)]*, 1\)/.test(place)) throw new Error("the cover isn't opaque");
+  if (!/CreateFrame\("Frame", nil, pane:GetParent\(\)\)/.test(place)) throw new Error("the cover isn't the page's child (it must hide with the page)");
+  for (const side of ["Left", "Right"]) {
+    if (!new RegExp("function ns\\.Tabs\\." + side + "\\(pane\\) Place\\(").test(tabs)) throw new Error("ns.Tabs." + side + " skips Place");
+  }
+  for (const f of lua) {
+    if (f === "Tabs.lua") continue;
+    const src = fs.readFileSync(path.join(dir, f), "utf8");
+    if (/SkilletSkillListParent|SkilletReagentParent/.test(src.replace(/--[^\n]*/g, ""))) throw new Error(f + " anchors to Skillet's regions itself; use ns.Tabs.Left/Right");
+  }
+});
+
+console.log(failed ?`${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

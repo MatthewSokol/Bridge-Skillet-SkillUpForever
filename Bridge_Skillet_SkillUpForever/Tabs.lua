@@ -58,14 +58,43 @@ local function Build()
 end
 
 -- Where a page's two panes go: over Skillet's recipe list, and over its recipe detail. The panes'
--- titles sit in the 18 pixels kept free above them.
-function ns.Tabs.Left(pane)
-    pane:SetPoint("TOPLEFT", SkilletSkillListParent, "TOPLEFT", 0, -18)
-    pane:SetPoint("BOTTOMRIGHT", SkilletSkillListParent, "BOTTOMRIGHT")
+-- titles sit in the 18 pixels kept free above them. Under each pane an opaque cover fills the whole
+-- region, title strip included, so Skillet's list header and recipe name never show behind a pane
+-- title (screenshot sitting 2026-12-20). The cover is the page's child: it hides with the page, so the
+-- Recipes tab shows Skillet untouched.
+local TITLE_STRIP = 18
+local placed = {} -- every pane placed so far, for the self-check
+local function Place(pane, region)
+    pane:SetPoint("TOPLEFT", region, "TOPLEFT", 0, -TITLE_STRIP)
+    pane:SetPoint("BOTTOMRIGHT", region, "BOTTOMRIGHT")
+    local cover = CreateFrame("Frame", nil, pane:GetParent())
+    cover:SetAllPoints(region)
+    cover:SetFrameLevel(math.max(0, pane:GetFrameLevel() - 1))
+    cover:EnableMouse(true) -- clicks in the strip never reach Skillet's rows below
+    local floor = cover:CreateTexture(nil, "BACKGROUND", nil, -8)
+    floor:SetAllPoints()
+    floor:SetColorTexture(0.1, 0.1, 0.1, 1) -- Skillet's own window colour, like the panes' floor
+    pane.cover = cover
+    placed[#placed + 1] = pane
 end
-function ns.Tabs.Right(pane)
-    pane:SetPoint("TOPLEFT", SkilletReagentParent, "TOPLEFT", 0, -18)
-    pane:SetPoint("BOTTOMRIGHT", SkilletReagentParent, "BOTTOMRIGHT")
+function ns.Tabs.Left(pane) Place(pane, SkilletSkillListParent) end
+function ns.Tabs.Right(pane) Place(pane, SkilletReagentParent) end
+
+-- Self-check (/sksf status): each placed pane's cover reaches the top of its title strip and sits
+-- below the pane.
+function ns.Tabs.CoverOK()
+    for _, pane in ipairs(placed) do
+        local c = pane.cover
+        local top, ctop = pane:GetTop(), c and c:GetTop()
+        if not c or c:GetFrameLevel() >= pane:GetFrameLevel()
+            or (top and ctop and ctop < top + TITLE_STRIP - 0.5) then return false end
+    end
+    return true
+end
+ns.features[#ns.features + 1] = function()
+    if #placed == 0 then return "Tabs: no page opened yet" end
+    return "Tabs: " .. (ns.Tabs.CoverOK() and "|cff33ff99Skillet's headers covered|r"
+        or "|cffff5555Skillet's headers show through a tab page|r")
 end
 
 ns.installers[#ns.installers + 1] = function()

@@ -9,6 +9,9 @@
 ### Changed
 - **Author:** shown as ViperXpyro in the AddOns list.
 
+### Fixed
+- **Tab titles no longer overlap Skillet:** with the Route or Shopping tab open, Skillet's list header and the selected recipe's name no longer show through behind the pane titles. `/sksf status` checks it.
+
 ## [0.1.0] - 2026-12-19
 
 ### Changed
