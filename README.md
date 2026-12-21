@@ -57,22 +57,16 @@ The bridge never crafts, casts or buys anything. Crafting stays on Skillet's own
 <!-- feature-status:start -->
 ## Feature status
 
-### In Alpha
+### Released
 
-In the Alpha version: untested, for testers only. Set the addon's release type to Alpha to get it.
-
+- **Demo tour:** `/sksf demo` walks through the Route and Shopping tabs on a made-up Alchemy route in Skillet's real window, with a small panel (Back, Next, End tour) and a DEMO label. Nothing is saved, and waypoints and trips are off in the tour.
+- **Welcome and What's new popups:** once after a fresh install or an upgrade, with a Take the tour button. `/sksf whatsnew` shows it again.
+- **LagLens reports:** with LagLens installed, its lag snapshots show how often the Route and Shopping tabs redraw and the slowest redraw in the last minute, recipe selections, and when Blizzard's window took over from Skillet. Optional: nothing changes without LagLens.
 - **Flip log:** whenever Blizzard's Professions window takes over from Skillet, the bridge saves when and what caused it; `/sksf flips` shows the last five.
 - **Skillet-only selection:** picking a recipe in Skillet no longer also selects it in Blizzard's hidden window, which can make the game refuse some crafts until `/reload`. A setting turns Skillet's own behavior back on.
 - **SkillUp clicks open in Skillet:** clicking a recipe in SkillUp's Route, Gear, shopping list or tracker selects it in Skillet when Skillet is open on that profession, instead of "Open it from your spellbook".
 - **Route tab on Skillet:** a Route tab along the bottom of Skillet's window shows SkillUp's route the way SkillUp's own page does: the steps with recipe icons in their skill-up colours on the left, the reagents with have / need bars on the right. The next craft is selected in Skillet, so Skillet's Create button makes it; click another craft step to pick it instead, or a train, buy or quest step to set SkillUp's waypoint. Track and Vendor work as on SkillUp's page.
 - **Shopping tab on Skillet:** a Shopping tab lists what SkillUp's route still needs for the open profession, grouped by gather, vendor and auction house, with have / need bars and prices, plus a summary pane with the total. Plan trip sets SkillUp's waypoints to the vendors.
-
-### In development
-
-Done, not released yet.
-
-- **Demo tour:** `/sksf demo` walks through the Route and Shopping tabs on a made-up Alchemy route in Skillet's real window, with a small panel (Back, Next, End tour) and a DEMO label. Nothing is saved, and waypoints and trips are off in the tour.
-- **Welcome and What's new popups:** once after a fresh install or an upgrade, with a Take the tour button. `/sksf whatsnew` shows it again.
 
 <!-- feature-status:end -->
 
