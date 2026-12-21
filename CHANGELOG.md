@@ -9,6 +9,7 @@
 
 ### Changed
 - **Author:** shown as ViperXpyro in the AddOns list.
+- **Dependencies on CurseForge:** Skillet and SkillUp Forever are listed as required, so addon managers install them with the bridge.
 
 ### Fixed
 - **Tab titles no longer overlap Skillet:** with the Route or Shopping tab open, Skillet's list header and the selected recipe's name no longer show through behind the pane titles. `/sksf status` checks it.

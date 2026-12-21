@@ -57,7 +57,10 @@ async function gameVersions() {
     displayName: `${addon.title} ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
     gameVersions: ids, releaseType,
   };
-  console.log(`Project ${project}, game version ids ${ids.join(", ")}, as ${releaseType}: ${metadata.displayName}, ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
+  // Dependencies from addon.json's relations (slug: type), shown on the file and the project's Relations tab.
+  const rel = Object.entries(addon.relations || {}).filter(([slug]) => !slug.startsWith("$"));
+  if (rel.length) metadata.relations = { projects: rel.map(([slug, type]) => ({ slug, type })) };
+  console.log(`Project ${project}, game version ids ${ids.join(", ")}, as ${releaseType}: ${metadata.displayName}, relations ${rel.map(([s, t]) => s + "=" + t).join(" ") || "none"}, ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
   if (dry) { console.log("Dry run: token and game version OK, nothing uploaded."); return; }
   const form = new FormData();
   form.append("metadata", JSON.stringify(metadata));

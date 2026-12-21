@@ -1,5 +1,10 @@
 {
   "$doc": "The addon's names for the release tools and workflows: the folder (also the TOC, zip and dist names) and the title shown on CurseForge and GitHub releases.",
   "folder": "Bridge_Skillet_SkillUpForever",
-  "title": "Integration: Skillet + SkillUp Forever"
+  "title": "Integration: Skillet + SkillUp Forever",
+  "relations": {
+    "$doc": "CurseForge slugs listed on every uploaded file: requiredDependency, optionalDependency, embeddedLibrary, tool or incompatible.",
+    "skillet": "requiredDependency",
+    "skillup-forever": "requiredDependency"
+  }
 }
