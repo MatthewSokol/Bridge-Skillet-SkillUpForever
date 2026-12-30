@@ -19,7 +19,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 2.7 If the window still flips to Blizzard's at any point, `/sksf flips` lists it with an addon file in "by:" (tell Claude, it reads the details from disk) [backlog] [P3]
 - [ ] 2.8 `/sksf` opens the settings; the chat logging dropdown and "Also select recipes in Blizzard's window" keep their choice after `/reload` [backlog] [P3]
 
-## 3 Route and Shopping tabs on Skillet · 0 / 7
+## 3 Route and Shopping tabs on Skillet · 0 / 8
 
 - [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [backlog] [P3]
 - [ ] 3.2 Route looks like SkillUp's own Route page: steps with recipe icons in skill-up colours on the left, the next one highlighted gold, reagents with have / need bars on the right, your rank in the title [backlog] [P3]
@@ -28,6 +28,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [backlog] [P3]
 - [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [backlog] [P4]
 - [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [backlog] [P3]
+- [ ] 3.8 On a low-skill character, `/reload` and open the Route tab within the first minute (SkillUp still planning): the game doesn't freeze; then open Shopping, same [backlog] [P3]
 
 ## 4 Settings in Esc > Options and Integrations · 0 / 4
 
