@@ -19,7 +19,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 2.7 If the window still flips to Blizzard's at any point, `/sksf flips` lists it with an addon file in "by:" (tell Claude, it reads the details from disk) [backlog] [P3]
 - [ ] 2.8 `/sksf` opens the settings; the chat logging dropdown and "Also select recipes in Blizzard's window" keep their choice after `/reload` [backlog] [P3]
 
-## 3 Route and Shopping tabs on Skillet · 0 / 8
+## 3 Route and Shopping tabs on Skillet · 0 / 7
 
 - [ ] 3.1 Open a profession: Skillet has Recipes, Route and Shopping tabs along its bottom edge, Recipes selected, and Skillet looks as before [backlog] [P3]
 - [ ] 3.2 Route looks like SkillUp's own Route page: steps with recipe icons in skill-up colours on the left, the next one highlighted gold, reagents with have / need bars on the right, your rank in the title [backlog] [P3]
@@ -28,7 +28,6 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 3.5 Shopping lists the route's reagents under Gather, Vendor or Auction house with have/need and prices; hovering a row shows the item tooltip [backlog] [P3]
 - [ ] 3.6 On a profession SkillUp doesn't track, Shopping says so and "Track it" fills the list [backlog] [P4]
 - [ ] 3.7 Switching profession while on Route or Shopping redraws the page for the new profession; Escape still closes Skillet [backlog] [P3]
-- [ ] 3.8 On a low-skill character, `/reload` and open the Route tab within the first minute (SkillUp still planning): the game doesn't freeze; then open Shopping, same [backlog] [P3]
 
 ## 4 Settings in Esc > Options and Integrations · 0 / 4
 
@@ -44,3 +43,9 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 5.3 With no profession open, click Take the tour (`/sksf whatsnew`): chat says to open a profession, and opening one starts the tour [backlog] [P3]
 - [ ] 5.4 Closing Skillet during the tour ends it, and chat says your route is back [backlog] [P3]
 - [ ] 5.5 In the tour, hovering a reagent shows only its name and "Made-up tour data", and Plan trip says it's off in the tour [backlog] [P3]
+
+## 6 No stops while SkillUp plans (fix) · 0 / 3
+
+- [ ] 6.1 With a tracked First Aid or Tailoring route: open it in Skillet, click Route, close Skillet with Escape, then type `/run SkillUpForever.API.ObservePrices("test",{[2589]=99})`: the game doesn't stop (1.0.0 stopped for a second or more). The made-up price is gone after the next /reload [release] [P2]
+- [ ] 6.2 Within a minute of a login or /reload, open a profession and click Route, then Shopping: no stop; the page says SkillUp is planning and fills in by itself [release] [P2]
+- [ ] 6.3 Craft five items with Route open: the route follows within a few seconds [release] [P2]

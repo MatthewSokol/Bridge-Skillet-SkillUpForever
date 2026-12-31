@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **No more stops while SkillUp plans:** the Route and Shopping tabs could stop the game for a second or two while SkillUp Forever was still planning its routes (after a login, opening a profession, new prices), even with Skillet closed. They now wait until SkillUp is done and show its last answer meanwhile; Vendor, Plan trip and route steps say so in chat if clicked too early.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
