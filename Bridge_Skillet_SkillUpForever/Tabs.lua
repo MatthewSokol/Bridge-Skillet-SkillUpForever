@@ -11,7 +11,7 @@ local host, current = nil, "recipes"
 function ns.Tabs.Register(spec) pages[#pages + 1] = spec end
 
 local function Refresh()
-    if not (host and host:IsShown()) then return end
+    if not (host and host:IsShown() and ns.SkilletOpen()) then return end
     local started = ns.LagRedrawStart and ns.LagRedrawStart()
     for _, p in ipairs(pages) do
         if p.id == current and p.frame then p.refresh(p.frame, ns.OpenSkillLine()) end
@@ -19,6 +19,7 @@ local function Refresh()
     if ns.LagRedrawDone then ns.LagRedrawDone(started) end
 end
 ns.Tabs.Refresh = Refresh
+function ns.Tabs.Showing() return host ~= nil and host:IsShown() and ns.SkilletOpen() end
 function ns.Tabs.Current() return current end
 
 function ns.Tabs.Select(id)
@@ -105,6 +106,7 @@ ns.installers[#ns.installers + 1] = function()
         return ns.Problem("Skillet's window frames are missing: no SkillUp tabs on Skillet")
     end
     SkilletFrame:HookScript("OnShow", function()
+        ns.SkillUpTouched() -- opening a profession can make SkillUp drop every route, in this very frame
         if not host then Build() else Refresh() end
     end)
     local ev = CreateFrame("Frame")
@@ -116,12 +118,15 @@ ns.installers[#ns.installers + 1] = function()
     ev:RegisterEvent("GET_ITEM_INFO_RECEIVED")
     local pending
     ev:SetScript("OnEvent", function(_, event)
-        if event ~= "GET_ITEM_INFO_RECEIVED" then return Refresh() end
-        if pending or not (host and host:IsShown()) then return end
+        if event ~= "GET_ITEM_INFO_RECEIVED" then
+            if event ~= "BAG_UPDATE_DELAYED" then ns.SkillUpTouched() end
+            return Refresh()
+        end
+        if pending or not (host and host:IsShown() and ns.SkilletOpen()) then return end
         pending = true
         C_Timer.After(0.2, function() pending = nil; Refresh() end)
     end)
     ns.WhenSkillUp(function(api)
-        if api and api.Subscribe then api.Subscribe(Refresh) end
+        if api and api.Subscribe then api.Subscribe(function() ns.SkillUpChanged(); Refresh() end) end
     end)
 end

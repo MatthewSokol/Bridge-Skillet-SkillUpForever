@@ -41,6 +41,9 @@ if LL and LL.Provide then
             redrawWorstAgeS = at and math.floor(now - at) or nil,
             flipsSaved = BridgeSkilletSUFDB and BridgeSkilletSUFDB.flips and #BridgeSkilletSUFDB.flips or 0,
             problems = #ns.problems,
+            skillUpIdle = ns.SkillUpIdle(),
+            askWorstMs = math.floor(ns.ask.worst * 10 + 0.5) / 10, -- the slowest answer since the login
+            askHeld = ns.ask.held, -- how often a page waited instead of asking
         }
     end)
 end

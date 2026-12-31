@@ -36,6 +36,7 @@ local function StepEntry(api, skillLine, index, step, colors, isCurrent)
         kind = "line", icon = step.itemID and C_Item.GetItemIconByID(step.itemID) or TRAIN_ICON,
         text = step.text, color = ns.Colors.gold,
         click = step.nav and function()
+            if not ns.RouteFresh() then return ns.StillPlanning() end
             if not api.Navigate(skillLine, index) then ns.Print("SkillUp couldn't set a waypoint for that step.") end
         end or nil,
         tooltip = function(tip)
@@ -73,12 +74,15 @@ local function Refresh(page, skillLine)
     local api = ns.Source()
     if not (api and api.Professions) then return Message(page, "SkillUp Forever isn't loaded.") end
     if not skillLine then return Message(page, "Open a profession to see its route.") end
-    local list, reason = api.Professions({ steps = 25, recipes = 25 })
-    if not list then return Message(page, reason == "loading" and "SkillUp is still loading..." or "SkillUp has no route right now.") end
+    local list, fresh, why = ns.Ask("professions", function() return api.Professions({ steps = 25, recipes = 25 }) end)
+    if not list then
+        return Message(page, why == "planning" and ns.PLANNING or why == "loading" and "SkillUp is still loading..." or "SkillUp has no route right now.")
+    end
     local entry
     for _, e in ipairs(list) do if e.skillLineID == skillLine then entry = e end end
     if not entry then return Message(page, "SkillUp has no route for this profession.") end
-    page.route.Title:SetText(string.format("Route  -  %s %d / %d", entry.name or "", entry.rank or 0, entry.maxRank or 0))
+    page.route.Title:SetText(string.format("Route  -  %s %d / %d%s", entry.name or "", entry.rank or 0, entry.maxRank or 0,
+        fresh and "" or "  |cffffd200(SkillUp is planning again)|r"))
     local colors = {}
     for _, r in ipairs(entry.recipes or {}) do colors[r.spellID] = r.color end
     local rows, currentCraft = {}, nil
@@ -119,15 +123,13 @@ ns.Tabs.Register({
         page.track:SetScript("OnClick", function(cb)
             local api = ns.Source()
             if api and api.SetTracked then api.SetTracked(ns.OpenSkillLine(), cb:GetChecked() and true or false) end
+            ns.SkillUpTouched()
         end)
         local vendor = CreateFrame("Button", nil, page.route, "UIPanelButtonTemplate")
         vendor:SetSize(80, 22)
         vendor:SetPoint("BOTTOMRIGHT", -8, 5)
         vendor:SetText("Vendor")
-        vendor:SetScript("OnClick", function()
-            local api = ns.Source()
-            if api and api.ShoppingTrip then api.ShoppingTrip(ns.OpenSkillLine()) end
-        end)
+        vendor:SetScript("OnClick", ns.PlanTrip)
         page:SetScript("OnShow", function() page.route.list:Top() end)
         return page
     end,
