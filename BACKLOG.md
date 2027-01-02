@@ -4,7 +4,7 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 
 ## Inbox
 
-- [ ] P3 **Possible freeze while SkillUp is planning:** `RoutePage.lua` (`api.Professions`) and `ShoppingPage.lua` (`api.ShoppingList`) ask SkillUp at every redraw, and SkillUp then plans every profession in that frame instead of in its 2 ms background slices; the AltStable bridge froze ~3 s this way. Not seen here yet. **Check first:** on a low-skill character, `/reload` and open the Route tab within the first minute; a freeze makes it P2 (`redrawWorstMs` in the next LagLens snapshot gives the length). **Fix if it does:** ask only when SkillUp is idle and keep the last answer until then (AltStable's `ns.SkillUpIdle` / `ns.Ask`; patch and FINDINGS.md from Perf Tuning, 2026-12-29, in its scratch folder `bridge-skillup-freeze-2026-12-29`). (Perf Tuning report; patch)
+- [ ] P2 **Route and Shopping tabs stop the game while SkillUp plans:** each redraw asked SkillUp directly, and a busy SkillUp plans every route in the asking frame (1 to 2.6 s); SkillUp change notices kept redrawing even with Skillet closed. Fix on `fix/ask-skillup-when-idle`: ask only when SkillUp is idle and keep the last answer until then (Perf Tuning; patch)
 
 
 ## Next

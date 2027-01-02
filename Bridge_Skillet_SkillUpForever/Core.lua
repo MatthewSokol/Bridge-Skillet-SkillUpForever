@@ -53,6 +53,77 @@ function ns.Source()
     return SkillUpForever and SkillUpForever.API
 end
 
+-- Asking SkillUp without stopping the game. Its Professions, ShoppingList, Navigate and ShoppingTrip plan every route that
+-- isn't ready in the frame that asks: 1.8 seconds with four routes. By itself it plans them 2 ms a frame, and it starts
+-- over after a login, the first opening of a profession, a new vendor price. So nothing asks before SkillUp is idle: its
+-- own time per frame is back down. That time is an average of 60 frames, so a change counts for 75 frames on its own.
+-- Until then its last answer shows. (The AltStable integration has the same gate, Plans.lua.)
+local WINDOW, LOGIN, BUSY_MS, UNSEEN = 75, 60, 1, 90 -- frames; seconds after a login; its ms a frame while it plans; seconds when that isn't measured
+local SLOW, PAUSE = 100, 60 -- an answer slower than this many ms isn't asked for again for this many seconds
+local changedAt, notBefore, waiting = 0, 0, false
+local answers, stale = {}, {}
+ns.ask = { worst = 0, held = 0 } -- for LagLens: the slowest answer in ms, and how often a page had to wait
+
+function ns.SkillUpIdle()
+    if ns.demo then return true end
+    local since = GetTime() - changedAt
+    local P, metric = C_AddOnProfiler, Enum and Enum.AddOnProfilerMetric
+    if not (P and P.GetAddOnMetric and metric) or (P.IsEnabled and not P.IsEnabled()) then return since >= UNSEEN end
+    return since >= math.max(1, WINDOW / math.max(1, GetFramerate()))
+        and (P.GetAddOnMetric("SkillUpForever", metric.RecentAverageTime) or 0) < BUSY_MS
+end
+
+-- SkillUp is about to plan again (a profession opens, a track box is clicked): no question in the next frames.
+function ns.SkillUpTouched(later) changedAt = math.max(changedAt, GetTime() + (later or 0)) end
+-- SkillUp says something changed: every answer is from before.
+function ns.SkillUpChanged()
+    ns.SkillUpTouched()
+    for key in pairs(answers) do stale[key] = true end
+end
+
+-- While an open page waits: once a second, until SkillUp may be asked; then the page is drawn again.
+local function WhenIdle()
+    if waiting then return end
+    waiting = true
+    C_Timer.After(1, function()
+        waiting = false
+        if ns.Tabs.Showing() and (GetTime() < notBefore or not ns.SkillUpIdle()) then return WhenIdle() end
+        ns.Tabs.Refresh()
+    end)
+end
+
+-- One of SkillUp's answers (its last one while it plans) and whether it's today's; or nil, false and why.
+function ns.Ask(key, call)
+    if ns.demo then return call(), true end
+    local due = answers[key] == nil or stale[key]
+    if due and GetTime() >= notBefore and ns.SkillUpIdle() then
+        local started = debugprofilestop()
+        local ok, answer, why = pcall(call)
+        local ms = debugprofilestop() - started
+        ns.ask.worst = math.max(ns.ask.worst, ms)
+        notBefore = ms > SLOW and GetTime() + PAUSE or 0
+        if not ok or answer == nil then return nil, false, ok and why or "failed" end
+        answers[key], stale[key], due = answer, nil, false
+    end
+    if due then
+        ns.ask.held = ns.ask.held + 1
+        WhenIdle()
+    end
+    return answers[key], not due, "planning"
+end
+-- A step's number only means something to SkillUp while the route on show is today's.
+function ns.RouteFresh() return ns.demo ~= nil or (answers.professions ~= nil and not stale.professions) end
+
+ns.PLANNING = "SkillUp is planning your routes. This page fills in by itself when it's done, usually within a minute."
+function ns.StillPlanning() ns.Print("SkillUp is still planning your routes: try again in a few seconds.") end
+-- SkillUp's own shopping trip for the open profession (it reads the shopping list).
+function ns.PlanTrip()
+    local api = ns.Source()
+    if not (api and api.ShoppingTrip) then return end
+    if not ns.SkillUpIdle() then return ns.StillPlanning() end
+    api.ShoppingTrip(ns.OpenSkillLine())
+end
+
 -- An item's name. When the client hasn't cached it yet, its data is requested (the tabs redraw on
 -- GET_ITEM_INFO_RECEIVED) and `fallback` shows meanwhile, so a row never reads "item 765" when the
 -- caller knows the name (the demo always does).
@@ -201,6 +272,7 @@ ev:RegisterEvent("ADDON_LOADED")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:SetScript("OnEvent", function(_, event, name)
     if event == "PLAYER_LOGIN" then
+        ns.SkillUpTouched(LOGIN) -- it plans every route after a login, and its time per frame says nothing yet
         panel = panel or BuildPanel()
         return
     end

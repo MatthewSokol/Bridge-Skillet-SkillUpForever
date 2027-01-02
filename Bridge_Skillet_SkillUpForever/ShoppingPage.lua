@@ -41,7 +41,9 @@ local function Refresh(page, skillLine)
         return Show(page, Note("SkillUp only plans tracked professions."),
             Note("Track this profession to get its shopping list."), api.SetTracked ~= nil)
     end
-    local list = api.ShoppingList(skillLine)[1]
+    local lists, fresh, why = ns.Ask("shopping" .. skillLine, function() return api.ShoppingList(skillLine) end)
+    if not lists then return Show(page, Note(why == "planning" and ns.PLANNING or "SkillUp has no shopping list right now."), {}, false) end
+    local list = lists[1]
     if not list then return Show(page, Note("SkillUp has no shopping list for this profession."), {}, false) end
     local items = {}
     for _, source in ipairs(SOURCES) do
@@ -58,6 +60,7 @@ local function Refresh(page, skillLine)
         { kind = "heading", text = string.format("%s to %s", list.profession or "?", tostring(list.target or "?")) },
         { kind = "message", text = "Still to buy: " .. Money(list.total) },
     }
+    if not fresh then summary[#summary + 1] = { kind = "message", text = "SkillUp is planning again: these are its last numbers." } end
     if (list.unpriced or 0) > 0 then
         summary[#summary + 1] = { kind = "message", text = list.unpriced .. " items have no price yet." }
     end
@@ -82,13 +85,11 @@ ns.Tabs.Register({
         ns.Tabs.Left(page.items)
         page.summary = ns.List.Pane(page, "Summary", 30)
         ns.Tabs.Right(page.summary)
-        local trip = Button(page.summary, "Plan trip", function()
-            local api = ns.Source()
-            if api and api.ShoppingTrip then api.ShoppingTrip(ns.OpenSkillLine()) end
-        end)
+        local trip = Button(page.summary, "Plan trip", ns.PlanTrip)
         trip:SetPoint("BOTTOMRIGHT", -8, 5)
         page.track = Button(page.summary, "Track it", function()
             ns.Source().SetTracked(ns.OpenSkillLine(), true)
+            ns.SkillUpTouched() -- it plans the new route by itself first
             ns.Tabs.Refresh()
         end)
         page.track:SetPoint("RIGHT", trip, "LEFT", -6, 0)

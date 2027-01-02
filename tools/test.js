@@ -60,6 +60,22 @@ test("the pages read SkillUp through ns.Source()", () => {
     if (/SkillUpForever\.API/.test(code)) throw new Error(f + " reads SkillUpForever.API directly");
   }
 });
+test("SkillUp's planning calls only go out while it's idle (a busy SkillUp plans in the asking frame)", () => {
+  for (const f of lua.filter((f) => f !== "Demo.lua")) {
+    const lines = read(f).split(/\r?\n/);
+    lines.forEach((line, i) => {
+      if (line.trim().startsWith("--")) return;
+      if (/api\.(Professions|ShoppingList)\(/.test(line) && !/ns\.Ask\(/.test(line)) throw new Error(`${f}:${i + 1} asks SkillUp without ns.Ask`);
+      if (/api\.ShoppingTrip\(/.test(line) && !/ns\.SkillUpIdle\(\)/.test(lines.slice(Math.max(0, i - 3), i).join("\n"))) throw new Error(`${f}:${i + 1} plans a trip without ns.SkillUpIdle`);
+      if (/api\.Navigate\(/.test(line) && !/ns\.RouteFresh\(\)/.test(lines.slice(Math.max(0, i - 2), i).join("\n"))) throw new Error(`${f}:${i + 1} navigates without ns.RouteFresh`);
+    });
+  }
+});
+test("the tabs redraw only while Skillet's window is open (host:IsShown stays true when Skillet hides)", () => {
+  read("Tabs.lua").split(/\r?\n/).forEach((line, i) => {
+    if (/host:IsShown\(\)/.test(line) && !/ns\.SkilletOpen\(\)/.test(line)) throw new Error(`Tabs.lua:${i + 1}`);
+  });
+});
 test("What's new: versions descending, X.Y.Z, lines of 90 characters or less", () => {
   const block = read("WhatsNew.lua").match(/ns\.WhatsNew = \{([\s\S]*?)\n\}/)[1];
   const versions = [...block.matchAll(/v = "([^"]+)"/g)].map((m) => m[1]);
