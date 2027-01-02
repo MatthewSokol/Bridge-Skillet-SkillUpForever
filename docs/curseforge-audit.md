@@ -20,3 +20,21 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Surprise, no harm:** the first scripted image drop hit the page-wide zip drop zone and opened the Upload New File form with the PNG in it. Nothing was submitted: the form was discarded and the Files list still shows only 0.1.0 and 1.0.0. The images then went through the Media tab's own Add media picker.
 - **Not done:** nothing.
 - **Validation (2026-12-22):** the user reported the validation page done; the page stored no outcomes or notes, so there were no Manually fixed or Try again rows to act on. Claude re-checked the public pages: Gallery (2) with both captions in order, Relations shows Skillet and SkillUp Forever as Required Dependency, and the logged-out project data carries the new description with both image links. Closed.
+
+## 2027-01-02: LagLens and Integrations relations (project 1885631)
+
+- **Plan:** https://claude.ai/artifact/7HSTQCUjorZvWipuGTATEA, rows 10.1, 10.2, 10.3, 10.4:
+  - 10.1 LagLens (1888231) as an Optional Dependency by default
+  - 10.2 Integrations (1885182) the same way
+  - 10.3 LagLens on file 1.0.0 (10506689)
+  - 10.4 Integrations on that file
+- **Approved:** every row ticked and "Proceed with UI driven update" clicked 2027-01-02 02:16:42 UTC; what was ticked matched each row.
+- **Backup:** `docs/curseforge-backup/2027-01-02/`: description, summary, relations and newest files, read 02:35:51 UTC, before any change.
+- **Done (project id and sign-in checked first):**
+  - 10.1 saved and read back 02:39:55 UTC.
+  - 10.2 in the same save. Skillet and SkillUp Forever stay Required.
+  - 10.3 submitted and read back 02:41:01 UTC. The release notes, Release type and game version are unchanged.
+  - 10.4 in the same save.
+- **Not done:** nothing in the plan.
+- **Public pages:** at 02:54 UTC, signed out, the relations page listed both as optional, with 4 dependencies in all.
+- **Validation:** https://claude.ai/artifact/PixM95DRUgK2aeUt25GbRp, section 11, pending the user's check.
