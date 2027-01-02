@@ -1,0 +1,39 @@
+{
+  "project": 1885631,
+  "readAt": "2027-01-02T02:35:51.323Z",
+  "name": "Integration: Skillet + SkillUp Forever",
+  "slug": "integration-skillet-skillup-forever",
+  "summary": "Keeps you in Skillet while you level professions with SkillUp Forever: its route and shopping list as Skillet tabs, and no window flips.",
+  "defaultRelations": [
+    [
+      1705762,
+      "SkillUp Forever",
+      3
+    ],
+    [
+      445339,
+      "Skillet",
+      3
+    ]
+  ],
+  "files": [
+    {
+      "displayName": "Integration: Skillet + SkillUp Forever 1.0.0",
+      "fileName": "Bridge_Skillet_SkillUpForever-1.0.0.zip",
+      "gameVersions": [
+        "1.60.1"
+      ],
+      "id": 10506689,
+      "releaseType": 1
+    },
+    {
+      "displayName": "Integration: Skillet + SkillUp Forever 0.1.0 (Alpha)",
+      "fileName": "Bridge_Skillet_SkillUpForever-0.1.0.zip",
+      "gameVersions": [
+        "1.60.1"
+      ],
+      "id": 10427347,
+      "releaseType": 3
+    }
+  ]
+}
